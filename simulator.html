@@ -171,7 +171,7 @@ function simulate(spec,lvl,k,n,seed,persona){
     w+=res.win?1:0;r+=res.rounds;dm+=res.stat.dmg;hl+=res.stat.heal;sv+=res.stat.saved}
   return {win:w/n,rounds:r/n,dmg:dm/n,heal:hl/n,saved:sv/n}}
 
-const COL={"Yamamoto":"#D9531E","Aizen":"#7B4FB8","Zaraki":"#8C5A2B","Urahara":"#1E8FA3","Uryū Ishida":"#2F6FD0","Askin Nakk Le Vaar":"#6FA82B","Haschwalth":"#B8901A","Bazz-B":"#E0431A","Shinji Hirako":"#C0272D","Grimmjow":"#D9701A","Yammy":"#D6A21C","Ulquiorra":"#7A2FB8","Ginjō":"#1B9C85","Riruka":"#4A64FF","Tsukishima":"#C99A14","Orihime":"#D9548A"};
+const COL={"Yamamoto":"#D9531E","Aizen":"#7B4FB8","Zaraki":"#8C5A2B","Urahara":"#C8344E","Uryū Ishida":"#2F6FD0","Askin Nakk Le Vaar":"#A23FB5","Haschwalth":"#B8901A","Bazz-B":"#E0431A","Shinji Hirako":"#E8607A","Grimmjow":"#D9701A","Yammy":"#D6A21C","Ulquiorra":"#2FA866","Ginjō":"#4F86B8","Riruka":"#E0569A","Tsukishima":"#4A5DB8","Orihime":"#F0A030"};
 const CLS={sr:"Soul Reaper",qu:"Quincy",hb:"Hollowborn",fb:"Fullbringer"};
 const $=id=>document.getElementById(id);
 const names=Object.keys(SIMDATA.heroes);
