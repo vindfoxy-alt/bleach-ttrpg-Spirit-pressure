@@ -183,6 +183,23 @@ def sub(cls, name, L):
         if S: A.append(dict(kind="act", cost=3, wall=40, name="santen"))
         if U: A.append(dict(kind="buff", cost=6, heal_mult=2, once=True))
         if X: A.append(dict(kind="act", cost=10, revive=1, name="revive", once=True))
+    if cls == "sr":
+        # ---- Kidō (all Soul Reapers): fallback action when no subclass ability is affordable ----
+        maxT = {3: 2, 8: 3, 13: 4, 18: 6 if name == "Urahara" else 5}[L]
+        W = MOD[L]
+        wv = 1.35 if name == "Urahara" else (1.0 if name == "Zaraki" else 1.2)   # weaving / full chant bonus (Zaraki cannot chant)
+        fire = W if name == "Yamamoto" else 0                                       # fire Kidō add Wisdom
+        zx = 1 if name == "Zaraki" else 0                                           # Raw Kidō: Bakudō and Kaidō cost +1
+        if name == "Aizen": A.append(dict(kind="act", cost=2, ctrl=0.40, name="bakudo"))  # Bakudō DC +1, disadvantage on the save when deceived
+        if name != "Urahara":
+            hc, hv = {3: (2, 13.5 + W), 8: (3, 22.5 + W), 13: (3, 22.5 + W), 18: (3, 22.5 + W)}[L]
+            A.append(dict(kind="act", cost=hc + zx, heal=hv, name="kaido_heal"))
+        KD = {2: (2, 10.5, 1, False), 3: (3, 18, 3, True), 4: (5, 24, 3, True), 5: (7, 40, 2, True)}
+        cost, dm, tg, area = KD[min(maxT, 5)]
+        dm = dm * wv + fire
+        if area: A.append(dict(kind="act", cost=cost, aoe=dm, targets=tg, name="kido_hado"))
+        else: A.append(dict(kind="act", cost=cost, dmg=dm, name="kido_hado"))
+        if name == "Zaraki": A.append(dict(kind="buff", cost=4, xd=5.0, once=True, name="raw_kido"))   # bonus-action Hadō of tier 1 to 3
     h.abil = A
     return h
 
