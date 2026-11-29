@@ -122,14 +122,15 @@ def sub(cls, name, L):
     elif name == "Uryū Ishida":
         A.append(dict(kind="buff", cost=0, advfirst=1, xdfirst=3.5 * 0.5))
         if S: A.append(dict(kind="buff", cost=0, xd=2.0))
-        if U: A.append(dict(kind="buff", cost=6, crit=0.1, xdfirst=7, once=True))
+        if U: A.append(dict(kind="buff", cost=6, crit=0.1, xdfirst=7, slow=0.3, once=True))
         if X: A.append(dict(kind="buff", cost=0, xd=3.0))
-    elif name == "Sōken Ishida":
-        h.ac += 1
-        A.append(dict(kind="buff", cost=0, atk=1))
-        if S: A.append(dict(kind="buff", cost=2, xd=7 * 0.5, rpdrain=1))
-        if U: A.append(dict(kind="buff", cost=6, atk=2, xd=2, once=True))
-        h.ranged = False
+    elif name == "Askin Nakk Le Vaar":
+        A.append(dict(kind="buff", cost=1, xd=3.5 + 1.5))                 # Gift Ball: +1d6 poison and some poison control
+        if S:
+            h.resist = max(h.resist, 0.2)                                   # Adaptation
+            A.append(dict(kind="act", cost=2, aoe=10, targets=3, name="gift_bad"))
+        if U: A.append(dict(kind="buff", cost=6, xd=3.0, once=True))        # Hasshein: flight, no-save poison
+        if X: A.append(dict(kind="act", cost=6, aoe=36, targets=3, name="deluxe", once=True))
     elif name == "Haschwalth":
         A.append(dict(kind="react", cost=1, ac_party=3))
         if S: A.append(dict(kind="buff", cost=3, ac_all=0.25, once=True))
@@ -187,7 +188,7 @@ def sub(cls, name, L):
 
 SUBS = {
     "sr": ["Yamamoto", "Aizen", "Zaraki", "Urahara"],
-    "qu": ["Uryū Ishida", "Sōken Ishida", "Haschwalth", "Bazz-B"],
+    "qu": ["Uryū Ishida", "Askin Nakk Le Vaar", "Haschwalth", "Bazz-B"],
     "hb": ["Shinji Hirako", "Grimmjow", "Yammy", "Ulquiorra"],
     "fb": ["Ginjō", "Riruka", "Tsukishima", "Orihime"],
 }
