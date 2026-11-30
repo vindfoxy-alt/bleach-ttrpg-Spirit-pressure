@@ -38,6 +38,7 @@ a(CALL("Make It Personal", "Ask each player for one name they would write on a l
 
 a(H1("3. Scenes"))
 a(H2("Scene 1: The River of Lanterns"))
+a(CALL("Quick Notes: Scene 1", "<b>Goal:</b> find 3 clues. <b>Where:</b> festival by the river, evening. <b>Key people:</b> Mayor Tsubaki, Old Man Ren. <b>DCs:</b> Investigation 12, Spirit Lore 13, Medicine 14, Insight 12. <b>Ends when:</b> one clue found or 40 minutes pass. <b>If stuck:</b> Ren walks up and tells them about the east steps."))
 a(P("<i>Paper lights crowd the water until the river looks like a second sky. Children laugh, grandmothers murmur names, and one by one, a handful of lanterns near the east bank gutter and go out as if someone had pinched them.</i>"))
 a(P("Let the players wander the festival and talk to people. They need to find <b>three clues</b>. Each clue is found by a skill check or by talking to the right NPC. Nobody needs all three, but each unlocks an edge later."))
 a(TBL(["Clue", "How to find it", "What it gives"],
@@ -48,6 +49,7 @@ a(P("<b>Ending the scene:</b> when the players have found at least one clue, or 
 a(CALL("Pacing Tip", "This is a roleplaying scene. Do not rush it. Give every player one meaningful interaction before the thief appears."))
 
 a(H2("Scene 2: Thieves in the Crowd (Medium)"))
+a(CALL("Quick Notes: Scene 2", "<b>Goal:</b> catch Kaede or stop her escaping. <b>Foes:</b> Kaede + 4 Gang Thugs (Medium). <b>She escapes:</b> at the river road, about 100 ft away. <b>Turn her:</b> Persuasion DC 14 (12 if you know her brother). <b>If it drags:</b> thugs flee at half; Kaede uses her flash (DC 14 Con or blinded) and runs."))
 a(P("<b>Enemies:</b> <b>Kaede Orui</b> (Fullbring Thief) and <b>four Gang Thugs</b> (Tier 1 mooks). That is 2 + 2 = 4 Threat Points, a Medium fight for four players. "
     "Add one thug per extra player, remove one per missing player."))
 a(P("<b>The battlefield:</b> a market street 60 feet long. Stalls, strings of lights and a food cart (fire spreads, DC 12 Dexterity save, 1d6 fire). "
@@ -59,6 +61,7 @@ a(BL(["<b>Chase rule:</b> if Kaede reaches the river road at the end of the stre
 a(P("<b>Tuning:</b> if the fight runs long, the thugs flee at half their number. If the party is struggling, Kaede throws her camera flash (all creatures within 15 feet, DC 14 Constitution save or blinded until the end of their next turn) and runs."))
 
 a(H2("Scene 3: The Shrine Path"))
+a(CALL("Quick Notes: Scene 3", "<b>Goal:</b> cut the 3 anchors (optional). <b>Name Lantern:</b> Spirit Lore 13 + Sleight of Hand 13; boss loses 30 HP. <b>Stone Lantern:</b> Str 14 or Intimidation 14; Cero recharges only on 6. <b>Lantern of Names:</b> Insight 15; Hayami starts Dazed. <b>Failing by 5+ or dithering:</b> two Stray Spirits attack. <b>Read the name aloud.</b>"))
 a(P("<i>A single line of lanterns climbs the hill toward the shrine, unlit, each swaying as if breathing. At the top a stone gate is wreathed in white mist.</i>"))
 a(P("Hayami's ring has <b>three anchor lanterns</b> on the path. Each one is a normal-looking lantern with a spirit-thread that runs into the shrine. Cutting an anchor weakens the boss. "
     "They can be found in any order. The party does not have to cut them all: time is short, and every extra minute they spend here, Hayami finishes his chant."))
@@ -70,6 +73,7 @@ a(P("<b>Complications:</b> each time the party fails a check by 5 or more, or sp
 a(CALL("The Heart of the Scene", "When the party finds the Name Lantern, read the name aloud. Tell the player: the name is glowing. Hayami is not only stealing reishi. He is stealing grief. Let that sink in before the fight."))
 
 a(H2("Scene 4: The Sealed Hall (Hard)"))
+a(CALL("Quick Notes: Scene 4", "<b>Goal:</b> stop the Menos and Hayami. <b>Foes:</b> Menos-Class Hollow (120 HP) + Hayami (80 HP). <b>Menos first turn:</b> Claws only, on an adjacent creature. <b>Ring:</b> Menos regains 10 HP a turn until 3 lantern-snuffing actions (DC 14). <b>Hayami at half HP:</b> pays a Toll, takes 2d6. <b>Talk him down:</b> Persuasion 16 (14 with the name). <b>Safety net:</b> Kaede rings the bell, once."))
 a(P("<i>The hall behind the shrine is carved into the hillside. In its centre a circle of lanterns burns white, and inside it a huge shape is slowly forcing its mask through the stone floor. Hayami stands over it with his broom in one hand and a seal tag in the other.</i>"))
 a(P("<b>Enemies:</b> <b>Menos-Class Hollow</b> (boss, 4 Threat) and <b>Hayami</b> (Kidō Corps Adept, elite, 2 Threat). That is 6 Threat Points, a Hard fight for four players."))
 a(BL(["<b>Starting position:</b> Hayami is at the back of the circle, 30 feet from the Menos. The Menos is half out of the floor and has not yet fully woken: its first turn it can only use its Claws against a creature adjacent to it.",
@@ -83,6 +87,7 @@ a(BL(["<b>Kill the Menos:</b> the ring collapses and Hayami is left shaking, awa
 a(CALL("If It Goes Badly", "If two or more players are down at the end of round 3, Kaede (if she was turned) returns with an old shrine bell and rings it. All hollows in the hall must make a DC 14 Wisdom save or lose their next turn. Use it only once."))
 
 a(H2("Scene 5: Dawn"))
+a(CALL("Quick Notes: Scene 5", "<b>Goal:</b> wrap up in 10 minutes. <b>Ask:</b> what happens to Hayami and Kaede? <b>Reward:</b> one uncommon relic each; a rare relic if all 3 anchors were cut. <b>Level:</b> 6 if you continue. Finish on the lantern with the player's name."))
 a(P("<i>The lanterns are still on the river. Most of them have burned down, but a few drift on in the grey light. Somewhere, a bell rings once.</i>"))
 a(BL(["<b>If Hayami is alive:</b> he is taken by the Swordsmen's Order and sentenced. He may write to the party from his cell. If you want a returning villain, he asks the party for one thing: to visit the river once a year.",
       "<b>If Kaede was turned:</b> she gets a lighter sentence and becomes a contact in the Fullbringer scene. If not, she is still on the run, with a bounty.",
