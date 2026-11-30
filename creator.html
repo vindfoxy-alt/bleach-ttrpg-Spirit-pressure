@@ -220,9 +220,16 @@ function render(){
  $("skpick").querySelectorAll(".chip").forEach(e=>e.onclick=()=>{const s=e.dataset.s;if(bgs.includes(s))return;const isClass=allowed.includes(s);if(!isClass&&!extra)return;if(S.sk.includes(s))S.sk=S.sk.filter(x=>x!==s);else{S.sk.push(s);const cl=S.sk.filter(x=>allowed.includes(x)),ot=S.sk.filter(x=>!allowed.includes(x));while(cl.length>n+(ot.length?0:extra)){S.sk.splice(S.sk.indexOf(cl.shift()),1);cl.length=cl.length;}while(ot.length>extra){S.sk.splice(S.sk.indexOf(ot.shift()),1);}}render();});
  {const ks=kdState(); $("kdpanel").style.display=ks.sr?"":"none";
   if(ks.sr){
-   $("kdinfo").innerHTML=`Soul Reapers know ${ks.known} Kidō at level ${S.lvl}, up to tier ${ks.maxT}${S.lvl>=17&&S.sub===3?" (tier 6 Forbidden Kidō unlocked)":""}. Chosen: ${S.kd.length}/${ks.known}. Locked: ${S.kl.length} (a locked Kidō can never be swapped). &#9760; marks Forbidden Kidō: they carry a Toll and need a teacher or GM scene (see ${pl("ch10","Chapter 10")}).`;
+   $("kdinfo").innerHTML=`Soul Reapers know ${ks.known} Kidō at level ${S.lvl}, up to tier ${ks.maxT}${S.lvl>=17&&S.sub===3?" (tier 6 Forbidden Kidō unlocked)":""}. Chosen: ${S.kd.length}/${ks.known}. Locked: ${S.kl.length}. You may swap one Kidō each level up: swaps available ${S.sw||0}. &#9760; marks Forbidden Kidō: they carry a Toll and need a teacher or GM scene (see ${pl("ch10","Chapter 10")}).`;
    $("kdpick").innerHTML=DATA._kido.filter(k=>ks.ok(k)).map(k=>`<span class="chip ${S.kd.includes(k.n)?"on":""}"${""} data-k="${k.n}" title="${k.s}, tier ${k.t}. ${k.d.replace(/"/g,"'")}">${S.kl&&S.kl.includes(k.n)?"&#128274; ":""}${k.f?"&#9760; ":""}${k.n} <small>T${k.t}</small></span>`).join("");
-   $("kdpick").querySelectorAll(".chip").forEach(e=>e.onclick=()=>{const n=e.dataset.k;if(S.kd.includes(n)){if(S.kl.includes(n)){$("msg").textContent=n+" is locked: Kidō choices are permanent.";return}S.kd=S.kd.filter(x=>x!==n)}else if(S.kd.length<ks.known)S.kd.push(n);render();});
+   $("kdpick").querySelectorAll(".chip").forEach(e=>e.onclick=()=>{const n=e.dataset.k;
+    if(S.kd.includes(n)){
+     if(S.kl.includes(n)){
+      if(S.sw>0){S.sw--;S.kl=S.kl.filter(x=>x!==n);S.kd=S.kd.filter(x=>x!==n);$("msg").textContent=n+" swapped out. Pick a replacement and lock again."}
+      else{$("msg").textContent=n+" is locked. You may swap one Kidō each time you gain a level.";return}
+     } else S.kd=S.kd.filter(x=>x!==n);
+    } else if(S.kd.length<ks.known)S.kd.push(n);
+    render();});
    $("kdlock").onclick=()=>{S.kl=[...S.kd];render();$("msg").textContent="Kidō choices locked. New slots at higher levels can still be filled."};$("kdreset").onclick=()=>{S.kd=[];S.kl=[];render()};
   }}
  sheet(C);
@@ -296,7 +303,7 @@ const AR=[["Everyday clothes 10 + DEX",10,99],["Reinforced uniform 11 + DEX",11,
   atk:`<b>Technique attack (${sgn(atk)})</b> is what you add to the d20 when a technique needs an attack roll. Proficiency (${P}) + ${C.spirit} modifier (${sgn(spM)}).`};
  document.querySelectorAll(".stat[data-k]").forEach(el=>{el.onclick=()=>{document.querySelectorAll(".stat.on").forEach(x=>x.classList.remove("on"));el.classList.add("on");S._k=el.dataset.k;$("statinfo").innerHTML=EX[S._k]};if(S._k===el.dataset.k){el.classList.add("on");$("statinfo").innerHTML=EX[S._k]}});
  const ct=$("copytxt");if(ct)ct.onclick=()=>{const t=`${S.name||"Unnamed"} - Level ${L} ${C.name}${(L>=2&&C.subs[S.sub])?" ("+C.subs[S.sub].name+")":""}\nHP ${Math.max(hp,1)} | RP ${rp} | AC ${ac} (${acn}) | Prof +${P} | DC ${dc}\n${ABS.map(a=>a+" "+T[a]+" ("+sgn(mod(T[a]))+")").join(", ")}`;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$("msg").textContent="Character copied as text.",()=>{$("code").value=t;$("msg").textContent="Copy the text from the box."})};
- const lb=$("lvlbtn");if(lb)lb.onclick=()=>{S.lvl=Math.min(20,S.lvl+1);sync();render();window.scrollTo({top:0,behavior:"smooth"})};
+ const lb=$("lvlbtn");if(lb)lb.onclick=()=>{S.lvl=Math.min(20,S.lvl+1);S.sw=1;sync();render();window.scrollTo({top:0,behavior:"smooth"})};
 }
 init();
 </script>
