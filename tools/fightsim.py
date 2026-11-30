@@ -59,7 +59,7 @@ def chassis(cls, L):
         h.rpmax = 2 * L + m
     elif cls == "qu":
         die = {3: 4.5, 8: 4.5, 13: 5.5, 18: 6.5}[L]
-        h = H((5.5 + 2) * L + 6, {3: 14, 8: 15, 13: 16, 18: 16}[L], [(p + m, die + m + {3: 0, 8: 3, 13: 5, 18: 8}[L])] * {3: 1, 8: 2, 13: 2, 18: 3}[L], "qu")
+        h = H((5.5 + 2) * L + 6, {3: 14, 8: 15, 13: 16, 18: 16}[L], [(p + m, die + m + {3: 0, 8: 3, 13: 6, 18: 10}[L])] * {3: 1, 8: 2, 13: 2, 18: 3}[L], "qu")
         h.rpmax = 2 * L + m
         h.ranged = True
         h.conc = p            # Concentrated Shot: up to prof RP, +1d6 each
@@ -147,14 +147,13 @@ def sub(cls, name, L):
         if S: A.append(dict(kind="buff", cost=2, xdfirst=10.5, name="maskburst"))
         if U: A.append(dict(kind="buff", cost=6, xhit=2, xd=2, tmp=20, once=True))
     elif name == "Grimmjow":
-        A.append(dict(kind="buff", cost=1, xdfirst=4.5 * 0.7, name="pounce"))
-        if U: A.append(dict(kind="buff", cost=6, atk=1, xd=h.atks[0][1] * 0.5, once=True, bigdie=1))
-        if X: A.append(dict(kind="buff", cost=0, crit=0.1))
+        A.append(dict(kind="buff", cost=1, xdfirst=3.5 * 0.7, name="pounce"))
+        if U: A.append(dict(kind="buff", cost=6, atk=1, xd=h.atks[0][1] * 0.3, once=True, bigdie=1))
     elif name == "Yammy":
         h.ac += 1
-        A.append(dict(kind="buff", cost=0, tmp=L + 3))
+        A.append(dict(kind="buff", cost=0, tmp=L))
         if S: A.append(dict(kind="react", cost=2, selfred=6.5 + 3))
-        if U: A.append(dict(kind="buff", cost=6, ac=4, resist=0.5, thorns=7, once=True))
+        if U: A.append(dict(kind="buff", cost=6, ac=3, resist=0.35, thorns=7, once=True))
     elif name == "Ulquiorra":
         for a in A:
             if a.get("name") == "cero": a["cost"] = 3; a["aoe"] = a["aoe"] + 7 * 0.5
@@ -166,16 +165,18 @@ def sub(cls, name, L):
         A.append(dict(kind="buff", cost=0, xd=2.5))
         if S: A.append(dict(kind="act", cost=2, aoe=10.5, targets=2, name="slash"))
         if U: A.append(dict(kind="buff", cost=6, ac=2, xd=3.5, once=True))
-        if X: A.append(dict(kind="buff", cost=0, resist=0.5, xdfirst=4.5))
+        if X: A.append(dict(kind="buff", cost=0, resist=0.25, xdfirst=4.5))
     elif name == "Riruka":
         A.append(dict(kind="buff", cost=0, rpfree=1))
-        if S: A.append(dict(kind="act", cost=3, shrink=0.45, name="addiction"))
-        if U: A.append(dict(kind="buff", cost=6, xd=4.5, dis=0.25, once=True))
-        if X: A.append(dict(kind="buff", cost=0, dis=0.2))
+        A.append(dict(kind="buff", cost=0, xd=3.5))   # Heart Pass +1d6 vs marked
+        if S: A.append(dict(kind="act", cost=3, shrink=0.62, name="addiction"))  # Heart Pass gives disadvantage on the save
+        if U: A.append(dict(kind="buff", cost=6, xd=9, dis=0.3, once=True))  # +1d8, teleport, Dex save adv
+        if X: A.append(dict(kind="buff", cost=0, dis=0.2, xd=4.5))
     elif name == "Tsukishima":
         A.append(dict(kind="act", cost=1, advnext=1, name="insert"))
+        A.append(dict(kind="buff", cost=0, xd=3.5))   # +1d6 vs inserted target
         if S: A.append(dict(kind="react", cost=2, replay=1))
-        if U: A.append(dict(kind="buff", cost=6, aura=18 * 0.55, ctrl_aura=0.1, once=True))
+        if U: A.append(dict(kind="buff", cost=6, pick=27, pickp=0.6, once=True))
         if X: A.append(dict(kind="act", cost=8, undo=1, name="recall", once=True))
     elif name == "Orihime":
         A.append(dict(kind="act", cost=2, heal=(10.5 if L<9 else 14 if L<13 else 17.5 if L<17 else 21) + 4, name="soten"))
@@ -293,6 +294,13 @@ def fight(party, foes, rng, maxr=12):
             aura = sum(b.get("aura", 0) for b in h.buffs)
             for e in alive_f:
                 e.hp -= aura * 0.7; h.dealt += aura * 0.7; stat["hero_dmg"] += aura * 0.7
+            pk = [b for b in h.buffs if b.get("pick")]
+            if pk and alive_f:
+                tg_ = alive_f[-1]
+                if rng.random() < pk[0]["pickp"]:
+                    tg_.hp -= pk[0]["pick"]; h.dealt += pk[0]["pick"]; stat["hero_dmg"] += pk[0]["pick"]; tg_.weak = True
+                else:
+                    tg_.hp -= pk[0]["pick"] / 2; h.dealt += pk[0]["pick"] / 2; stat["hero_dmg"] += pk[0]["pick"] / 2
             ca = sum(b.get("ctrl_aura", 0) for b in h.buffs)
             if ca:
                 for e in alive_f:
@@ -370,13 +378,14 @@ def fight(party, foes, rng, maxr=12):
                     e.shrunk -= 1
                     if e.shrunk > 0: e.stunned = True
                 continue
+            _weak = getattr(e, "weak", False); e.weak = False
             for t_, dm_ in e.atks:
                 tgt = pick_target(e, party, rng)
                 if tgt is None: break
                 if tgt.dupl > 0 and rng.random() < 0.6:
                     tgt.dupl -= 1; continue
                 ac = tgt.ac + tgt.ac_bonus_now() + (hero.ac_all if tgt is not hero and hero.hp > 0 else 0)
-                adv = -1 if (tgt is hero and rng.random() < hero.dis) else 0
+                adv = -1 if ((tgt is hero and rng.random() < hero.dis) or _weak) else 0
                 roll = d20(rng, adv)
                 hit = roll == 20 or (roll != 1 and roll + t_ >= ac)
                 # hero reactions: shield an ally (or self) when a hit would be turned into a miss
@@ -392,6 +401,10 @@ def fight(party, foes, rng, maxr=12):
                                 hit = r2 == 20 or (r2 != 1 and r2 + t_ >= ac)
                                 if not hit: stat["saved"] += dm_
                                 break
+                if hit and hero.hp > 0:
+                    rc = [a for a in hero.abil if a.get("undo") and id(a) not in hero.once and hero.rp >= a["cost"]]
+                    if rc and tgt.hp - dm_ <= 0 and tgt.hp > 0:
+                        hero.once.add(id(rc[0])); hero.rp -= rc[0]["cost"]; hit = False; stat["saved"] += dm_
                 if not hit: continue
                 dm = dm_
                 if tgt is hero:

@@ -42,6 +42,7 @@ function fight(party,foes,rng,log,maxr){
       h.hp=Math.min(h.maxhp,h.hp+sum(h,"heal_r"));
       const ha=sum(h,"heal_all"); if(ha) party.forEach(p=>{if(p.hp>0)p.hp=Math.min(p.maxhp,p.hp+ha)});
       const aura=sum(h,"aura"); if(aura) af.forEach(e=>{e.hp-=aura*.7;h.dealt+=aura*.7;stat.dmg+=aura*.7});
+      const pk=h.buffs.find(b=>b.pick); if(pk&&af.length){const t0=af[af.length-1]; if(rng()<pk.pickp){t0.hp-=pk.pick;h.dealt+=pk.pick;stat.dmg+=pk.pick;t0.weak=true}else{t0.hp-=pk.pick/2;h.dealt+=pk.pick/2;stat.dmg+=pk.pick/2}}
       const ca=sum(h,"ctrl_aura"); if(ca) af.forEach(e=>{if(rng()<ca)e.stunned=true});
       const hurt=party.filter(p=>p.hp<.5*p.maxhp);
       for(const a of h.abil.filter(a=>a.kind==="act").sort((x,y)=>((y.heal!==undefined||y.revive)?1:0)-((x.heal!==undefined||x.revive)?1:0))){
@@ -71,14 +72,16 @@ function fight(party,foes,rng,log,maxr){
     // enemies
     foes.filter(e=>e.hp>0).forEach(e=>{
       if(e.stunned){e.stunned=false; if(e.shrunk){e.shrunk--; if(e.shrunk>0)e.stunned=true} return}
+      const _weak=!!e.weak; e.weak=false;
       for(const [t_,dm_] of e.atks){ const tgt=pickTarget(e,party,rng); if(!tgt)break;
         if(tgt.dupl>0&&rng()<.6){tgt.dupl--;continue}
         const ac=tgt.ac+tgt.ac_bonus+((tgt!==hero&&hero.hp>0)?hero.ac_all:0);
-        const adv=(tgt===hero&&rng()<hero.dis)?-1:0; const roll=d20(rng,adv);
+        const adv=((tgt===hero&&rng()<hero.dis)||_weak)?-1:0; const roll=d20(rng,adv);
         let hit=roll===20||(roll!==1&&roll+t_>=ac);
         if(hit&&roll!==20&&hero.hp>0){
           for(const a of hero.abil){ if(a.kind==="react"&&a.ac_party!==undefined&&hero.rp-a.cost>=reserve(hero)&&roll+t_<ac+a.ac_party){hero.rp-=a.cost;hit=false;stat.saved+=dm_;L("Hero's ward turns a hit into a miss");break}}
           if(hit) for(const a of hero.abil){ if(a.kind==="react"&&a.replay&&tgt!==hero&&hero.rp-a.cost>=reserve(hero)){hero.rp-=a.cost;const r2=d20(rng,-1);hit=r2===20||(r2!==1&&r2+t_>=ac);if(!hit){stat.saved+=dm_;L("Hero forces a re-roll: miss")}break}}}
+        if(hit&&hero.hp>0&&tgt.hp>0&&tgt.hp-dm_<=0){const rc=hero.abil.find(a=>a.undo&&!hero.once.has(a.i)&&hero.rp>=a.cost); if(rc){hero.once.add(rc.i);hero.rp-=rc.cost;hit=false;stat.saved+=dm_;L("Rewrite the Past undoes a killing blow")}}
         if(!hit)continue;
         let dm=dm_;
         if(tgt===hero){dm*=(1-hero.resist);{const dr=hero.buffs.reduce((q,b)=>q+(b.dr||0),0);if(dr)dm=Math.max(dm*.2,dm-dr)} const sr=hero.abil.find(a=>a.selfred); if(sr&&hero.rp>=2){hero.rp-=2;dm=Math.max(0,dm-sr.selfred)}}
