@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roll20 kit | Spirit Pressure</title><style>
+:root{--bg:#0b0b0f;--ink:#e6e6ec;--mute:#9a9aa8;--line:#26262f}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,sans-serif}
+header{position:sticky;top:0;background:#0b0b0fee;border-bottom:1px solid var(--line);padding:10px 16px;z-index:5;display:flex;gap:14px;flex-wrap:wrap;align-items:center}header a{color:var(--ink);text-decoration:none;font-weight:600}header b{color:#E4701E}
+.wrap{max-width:980px;margin:0 auto;padding:10px 18px 60px}h1{font-size:34px;margin:24px 0 6px}h2{margin:34px 0 8px;border-bottom:2px solid #E4701E;padding-bottom:4px}.m{color:var(--mute);font-size:14px;margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}.card{background:#12121a;border-top:5px solid #E4701E;border-radius:0 0 10px 10px;padding:12px 14px}.card img{width:100%;border-radius:6px;display:block}.card h3{margin:8px 0 0}.card p{margin:6px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.b{background:#E4701E;color:#0b0b0f;font-weight:700;border-radius:8px;padding:10px 14px;min-height:44px;text-decoration:none;font-size:15px;display:inline-flex;align-items:center}.b.alt{background:#22222c;color:var(--ink)}
+.toks{display:flex;flex-wrap:wrap;gap:12px}.tk{width:110px;text-align:center;color:var(--ink);text-decoration:none;font-size:13px}.tk img{width:96px;height:96px;display:block;margin:0 auto 4px}
+ol li,ul li{margin-bottom:8px}code,pre{background:#15151b;border:1px solid #2a2a34;border-radius:6px;font-size:14px}code{padding:1px 5px}pre{padding:10px 12px;overflow-x:auto;white-space:pre-wrap}
+table{border-collapse:collapse;margin:10px 0;width:100%}td,th{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}th{background:#16161d}
+</style></head><body><header><b>ROLL20 KIT</b><a href="index.html">Home</a><a href="creator.html">Character creator</a><a href="samples.html">Sample characters</a><a href="Spirit_Pressure_Adventure_Lantern_Night.pdf">Adventure (PDF)</a></header>
+<div class="wrap"><h1>Roll20 kit: The Lantern Night</h1>
+<p>Everything you need to run the adventure on Roll20: three battle maps, tokens, and a setup guide. The maps are made at Roll20's standard size, <b>70 pixels per 5-foot square</b>, so they line up with the grid without any fiddling. Nothing here needs a paid Roll20 plan.</p>
+<p><a class="b" href="roll20/Lantern_Night_Roll20_Kit.zip" download>Download everything (zip)</a></p>
+<h2>Battle maps</h2><p class="m">Each map has a <b>player version</b> (clean, no grid, nothing marked) to put on the table, and a <b>GM version</b> with the grid, coordinates and the key DCs, to keep for yourself.</p>
+<div class="grid"><div class="card"><img loading="lazy" src="roll20/maps/1_Market_Street_players.png" alt="Scene 2: Market Street"><h3>Scene 2: Market Street</h3><p class="m">30 x 20 squares (150 x 100 ft) &middot; 2100 x 1400 px</p><p>Stalls give half cover. The food cart is a fire hazard. The river road on the right is where Kaede escapes, 100 ft from the party.</p><div class="row"><a class="b" href="roll20/maps/1_Market_Street_players.png" download>Player map</a><a class="b alt" href="roll20/maps/1_Market_Street_GM.png" download>GM map (grid and notes)</a></div></div><div class="card"><img loading="lazy" src="roll20/maps/2_Shrine_Path_players.png" alt="Scene 3: The Shrine Path"><h3>Scene 3: The Shrine Path</h3><p class="m">24 x 32 squares (120 x 160 ft) &middot; 1680 x 2240 px</p><p>Start at the river bank, climb past the stone lantern clearing to the gate. The GM version marks the three anchors.</p><div class="row"><a class="b" href="roll20/maps/2_Shrine_Path_players.png" download>Player map</a><a class="b alt" href="roll20/maps/2_Shrine_Path_GM.png" download>GM map (grid and notes)</a></div></div><div class="card"><img loading="lazy" src="roll20/maps/3_Sealed_Hall_players.png" alt="Scene 4: The Sealed Hall"><h3>Scene 4: The Sealed Hall</h3><p class="m">24 x 20 squares (120 x 100 ft) &middot; 1680 x 1400 px</p><p>The Menos (2x2) starts in the crack at the centre. Hayami is on the dais, 30 ft away. Twelve ring lanterns.</p><div class="row"><a class="b" href="roll20/maps/3_Sealed_Hall_players.png" download>Player map</a><a class="b alt" href="roll20/maps/3_Sealed_Hall_GM.png" download>GM map (grid and notes)</a></div></div></div>
+<h2>Setting up a map</h2>
+<ol><li>In your game, open <b>Page Settings</b> (the gear on the page tab).</li>
+<li>Set <b>Scale</b>: 1 Unit = <b>5</b> ft. Set the grid to <b>1 unit</b>. Turn <b>Grid</b> on (Roll20 draws the grid, the player maps have none).</li>
+<li>Set the page size in <b>units</b> to the map's squares: Market 30 x 20, Shrine Path 24 x 32, Sealed Hall 24 x 20.</li>
+<li>Drag the <b>player map</b> onto the page, on the <b>Map &amp; Background</b> layer. Place it at the top left corner (drag it until it snaps to 0,0) and lock it.</li>
+<li>Put the <b>GM map</b> on a second page, or on the <b>GM layer</b> of the same page, so you can check DCs and distances without showing players.</li></ol>
+<p class="m">If the map looks too big or small, the page size in units does not match. 70 pixels is always one square.</p>
+<h2>Tokens</h2><div class="toks"><a class="tk" href="roll20/tokens/Kaede_Orui.png" download><img src="roll20/tokens/Kaede_Orui.png" alt=""><span>Kaede Orui</span></a><a class="tk" href="roll20/tokens/Gang_Thug.png" download><img src="roll20/tokens/Gang_Thug.png" alt=""><span>Gang Thug</span></a><a class="tk" href="roll20/tokens/Stray_Spirit.png" download><img src="roll20/tokens/Stray_Spirit.png" alt=""><span>Stray Spirit</span></a><a class="tk" href="roll20/tokens/Hayami.png" download><img src="roll20/tokens/Hayami.png" alt=""><span>Hayami</span></a><a class="tk" href="roll20/tokens/Menos_Class_Hollow_LARGE.png" download><img src="roll20/tokens/Menos_Class_Hollow_LARGE.png" alt=""><span>Menos (set to 2x2)</span></a><a class="tk" href="roll20/tokens/Player_Soul_Reaper.png" download><img src="roll20/tokens/Player_Soul_Reaper.png" alt=""><span>Soul Reaper</span></a><a class="tk" href="roll20/tokens/Player_Quincy.png" download><img src="roll20/tokens/Player_Quincy.png" alt=""><span>Quincy</span></a><a class="tk" href="roll20/tokens/Player_Hollowborn.png" download><img src="roll20/tokens/Player_Hollowborn.png" alt=""><span>Hollowborn</span></a><a class="tk" href="roll20/tokens/Player_Fullbringer.png" download><img src="roll20/tokens/Player_Fullbringer.png" alt=""><span>Fullbringer</span></a></div>
+<ol style="margin-top:14px"><li>Drag a token in, then double click it and set the size: normal creatures are 1 x 1 square, the Menos is <b>2 x 2</b> (Large).</li>
+<li>Use the bars: <b>Bar 1 = HP</b>, <b>Bar 2 = RP</b> (players only), <b>Bar 3 = AC</b>. Hit <i>Show to players</i> for players' own tokens and keep enemy bars hidden.</li>
+<li>Paste the enemy's stat line into the token's <b>GM Notes</b> so it is one click away. The stat lines are in the Game Master's Guide, Tier 1 and 2 foes.</li>
+<li>Save each enemy with <b>Default Token</b>, so you can drop four Gang Thugs in without redoing it.</li></ol>
+<h2>Character sheets</h2>
+<p>This game has its own rules (HP and RP, spirit pressure, Kidō), so Roll20's built-in D&amp;D sheet does not fit well and there is no custom Spirit Pressure sheet yet. The easiest way to play:</p>
+<ul><li>Each player builds a character in the <a href="creator.html" style="color:#E4701E">creator</a> (or opens a <a href="samples.html" style="color:#E4701E">sample character</a>) and keeps the <b>sheet in a second tab</b>, or uses <b>Print</b> to save it as a PDF and drops it into Roll20 as a handout.</li>
+<li>HP and RP live on the token bars, so everyone sees them at the table.</li>
+<li>Players roll in chat. Use the macros below as a starting point and put your own numbers in.</li></ul>
+<h2>Handy macros</h2>
+<p class="m">Create these in the Macros tab (the chat sidebar) and tick "In bar" to get a button. Replace the numbers with the ones from the character sheet.</p>
+<table><tr><th>Use</th><th>Paste this</th></tr>
+<tr><td>Initiative</td><td><code>/r 1d20+2 [Initiative]</code></td></tr>
+<tr><td>Weapon attack and damage</td><td><code>&amp;{template:default} {{name=Attack}} {{To hit=[[1d20+5]]}} {{Damage=[[1d8+3]]}}</code></td></tr>
+<tr><td>Kidō attack (spoken)</td><td><code>&amp;{template:default} {{name=Kidō}} {{To hit=[[1d20+7]]}} {{Damage=[[3d8]]}}</code></td></tr>
+<tr><td>Kidō, full chant (+1 RP)</td><td><code>&amp;{template:default} {{name=Kidō (full chant)}} {{To hit=[[1d20+7]]}} {{Damage=[[4d8]]}}</code></td></tr>
+<tr><td>Save (GM, secret)</td><td><code>/gmroll 1d20+3</code></td></tr></table>
+<h2>Running the adventure on Roll20</h2>
+<ul><li><b>Scene 1</b> needs no map: use a festival picture or the Market Street map with the stalls as flavour.</li>
+<li><b>Scene 2:</b> set the party start on the left (squares near A-I, 1-6). Draw Kaede's escape line to the river road yourself, or use the red line on the GM map.</li>
+<li><b>Scene 3:</b> keep the anchors hidden. When the players find one, move a lantern token into view.</li>
+<li><b>Scene 4:</b> put the 12 ring lanterns as small tokens on the ring, so players can click one when they snuff it. Remove three actions' worth to end the ring.</li>
+<li>Use the <b>Turn Tracker</b> for initiative and set the Menos to act twice (add it twice, once at initiative minus 10).</li>
+<li><b>Dynamic Lighting</b> is optional and needs a Pro plan. Without it, the maps work fine as they are.</li></ul>
+<p class="m">I have not tested these on Roll20 myself, so if a step is off for your version of the editor, the numbers to keep are: 70 pixels per square and 5 ft per square.</p>
+</div></body></html>
