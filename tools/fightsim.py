@@ -107,7 +107,7 @@ def sub(cls, name, L):
     elif name == "Aizen":
         A.append(dict(kind="buff", cost=0, dis=0.4))
         A.append(dict(kind="act", cost=3, dupl=1, name="dup"))                  # duplicates: absorb attacks
-        if U: A.append(dict(kind="buff", cost=6, dis=0.5, xhit=3, once=True))
+        if U: A.append(dict(kind="buff", cost=6, dis=0.5, xhit=3, adv=1, once=True))
         if X: A.append(dict(kind="buff", cost=0, aura=10))
     elif name == "Zaraki":
         h.maxhp += (L + 3); h.hp = h.maxhp
@@ -340,6 +340,7 @@ def fight(party, foes, rng, maxr=12):
                     if rng.random() < a["ctrl"]: boss.stunned = True
                     h.rp -= a["cost"]; break
                 if "dupl" in a:
+                    if h.dupl > 0: continue
                     h.dupl = 3; h.rp -= a["cost"]; break
                 if "wall" in a:
                     h.wall = a["wall"]; h.rp -= a["cost"]; break

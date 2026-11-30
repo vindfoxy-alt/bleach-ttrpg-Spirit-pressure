@@ -55,7 +55,7 @@ function fight(party,foes,rng,log,maxr){
           af.slice(0,a.targets||3).forEach(e=>{const x=a.aoe*.7*m;e.hp-=x;h.dealt+=x;stat.dmg+=x}); h.rp-=a.cost; L("Hero unleashes an area technique ("+a.name+")"); break}
         if(a.shrink!==undefined){ const b=af[af.length-1]; if(rng()<a.shrink&&!b.shrunk){b.stunned=true;b.shrunk=2;L("Boss is shrunk into a doll!")} h.rp-=a.cost;break}
         if(a.ctrl!==undefined){ const b=af[af.length-1]; if(rng()<a.ctrl){b.stunned=true;L("Boss is bound")} h.rp-=a.cost;break}
-        if(a.dupl){h.dupl=3;h.rp-=a.cost;L("Hero creates 3 duplicates");break}
+        if(a.dupl){if(h.dupl>0)continue;h.dupl=3;h.rp-=a.cost;L("Hero creates 3 duplicates");break}
         if(a.wall){h.wall=a.wall;h.rp-=a.cost;L("Hero raises a barrier ("+a.wall+" HP)");break}
         if(a.advnext){af[af.length-1].marked=1;h.rp-=a.cost;L("Hero marks the boss (next attack has advantage)");break}
         if(a.dmg!==undefined){af[0].hp-=a.dmg;h.dealt+=a.dmg;stat.dmg+=a.dmg;h.rp-=a.cost;break}
