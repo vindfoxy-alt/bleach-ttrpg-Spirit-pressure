@@ -125,7 +125,7 @@ def sub(cls, name, L):
         if S: A.append(dict(kind="buff", cost=0, xd=2.0))
         if U: A.append(dict(kind="buff", cost=6, crit=0.1, xdfirst=7, slow=0.3, once=True))
         if X: A.append(dict(kind="buff", cost=0, xd=3.0))
-    elif name == "Askin Nakk Le Vaar":
+    elif name == "Askin":
         A.append(dict(kind="buff", cost=1, xd=3.5 + 1.5))                 # Gift Ball: +1d6 poison and some poison control
         if S:
             h.resist = max(h.resist, 0.2)                                   # Adaptation
@@ -207,7 +207,7 @@ def sub(cls, name, L):
 
 SUBS = {
     "sr": ["Yamamoto", "Aizen", "Zaraki", "Urahara"],
-    "qu": ["Uryū Ishida", "Askin Nakk Le Vaar", "Haschwalth", "Bazz-B"],
+    "qu": ["Uryū Ishida", "Askin", "Haschwalth", "Bazz-B"],
     "hb": ["Shinji Hirako", "Grimmjow", "Yammy", "Ulquiorra"],
     "fb": ["Ginjō", "Riruka", "Tsukishima", "Orihime"],
 }
