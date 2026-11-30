@@ -5,6 +5,7 @@ A d20 tabletop RPG of souls, blades and reiatsu: four classes (Soul Reaper, Quin
 - **Site:** https://vindfoxy-alt.github.io/bleach-ttrpg-Spirit-pressure/
 - **Player's Handbook:** [Spirit_Pressure_Players_Handbook.pdf](Spirit_Pressure_Players_Handbook.pdf)
 - **Game Master's Guide:** [Spirit_Pressure_GM_Guide.pdf](Spirit_Pressure_GM_Guide.pdf)
+- **First adventure, The Last Train (levels 1-2):** [Spirit_Pressure_Adventure_Last_Train.pdf](Spirit_Pressure_Adventure_Last_Train.pdf)
 - **Adventure, The Lantern Night (level 5 one-shot):** [Spirit_Pressure_Adventure_Lantern_Night.pdf](Spirit_Pressure_Adventure_Lantern_Night.pdf)
 
 v0.2, working title.

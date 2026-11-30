@@ -286,8 +286,137 @@ def hall(gm):
         title(img, "Scene 4 · The Sealed Hall · 5 ft per square")
     return img.convert("RGB")
 
+
+def rails(img, y_top_sq, x0, x1):
+    d = ImageDraw.Draw(img, "RGBA")
+    for x in range(int(x0), int(x1), 26):
+        d.rectangle([x, (y_top_sq + 0.1) * G, x + 12, (y_top_sq + 0.9) * G], fill=(70, 50, 34, 255))
+    for yy in (0.28, 0.72):
+        d.line([x0, (y_top_sq + yy) * G, x1, (y_top_sq + yy) * G], fill=(150, 150, 158, 255), width=5)
+
+def light_pool(img, pts, col=(200, 225, 255), r=60, a=110):
+    glow(img, pts, col, r, a, 7)
+
+# =====================================================================  MAP 4  STATION PLATFORM (24 x 14)
+def platform(gm):
+    W, H = 24 * G, 14 * G
+    img = noise_base(W, H, (66, 62, 56), 8, 41)
+    d = ImageDraw.Draw(img, "RGBA")
+    # gravel + two tracks at the top (y 0..5)
+    for k, ty in enumerate((0.4, 2.6)): rails(img, ty, 0, W)
+    d.rectangle([0, 4.3 * G, W, 5 * G], fill=(40, 38, 36, 255))
+    d.rectangle([0, 4.85 * G, W, 5 * G + 8], fill=(220, 190, 40, 255))
+    # platform floor
+    stones(img, (0, 5 * G + 8, W, H), (120, 118, 124), 42, (34, 52), 10)
+    d = ImageDraw.Draw(img, "RGBA")
+    # waiting room (left): x 0..8, y 6..14
+    d.rectangle([0, 6 * G, 8 * G, H], fill=(86, 62, 44, 255), outline=(20, 14, 10, 255), width=6)
+    for k in range(0, 8 * G, 34): d.line([k, 6 * G, k, H], fill=(70, 50, 34, 255), width=2)
+    d.rectangle([8 * G - 6, 8.5 * G, 8 * G + 6, 10.5 * G], fill=(120, 118, 124, 255))
+    # ticket desk, benches inside
+    d.rectangle([1 * G, 6.4 * G, 5 * G, 7.2 * G], fill=(110, 76, 48, 255), outline=(30, 20, 10, 255), width=3)
+    for (bx, by) in [(1, 9), (1, 11.6), (4.4, 9), (4.4, 11.6)]:
+        shadow(img, (bx * G, by * G, bx * G + 2 * G, by * G + 40), 5, 100, 4)
+        d.rectangle([bx * G, by * G, bx * G + 2 * G, by * G + 40], fill=(104, 72, 44, 255), outline=(30, 20, 10, 255), width=3)
+    # benches on platform
+    for (bx, by) in [(10, 6.4), (14, 6.4), (18, 6.4), (11, 12.2), (16, 12.2)]:
+        shadow(img, (bx * G, by * G, bx * G + 2 * G, by * G + 40), 5, 100, 4)
+        d.rectangle([bx * G, by * G, bx * G + 2 * G, by * G + 40], fill=(110, 76, 48, 255), outline=(30, 20, 10, 255), width=3)
+    # pillars
+    pil = []
+    for px in (9.5, 13.5, 17.5, 21.5):
+        x, y = int(px * G), int(8.3 * G); shadow(img, (x, y, x + 52, y + 52), 8, 120, 6)
+        d.rectangle([x, y, x + 52, y + 52], fill=(92, 94, 104, 255), outline=(20, 20, 28, 255), width=4); pil.append((x + 26, y + 26))
+    # vending machine, clock post, luggage
+    d.rectangle([22 * G, 6 * G, 23.2 * G, 7 * G], fill=(40, 90, 160, 255), outline=(10, 20, 40, 255), width=4)
+    d.rectangle([22 * G + 10, 6 * G + 10, 22.6 * G, 6.6 * G], fill=(230, 235, 120, 255))
+    for (cx, cy) in [(15, 10.5), (19.5, 11)]:
+        x, y = int(cx * G), int(cy * G); shadow(img, (x, y, x + 60, y + 44), 6, 100, 5)
+        d.rounded_rectangle([x, y, x + 60, y + 44], 6, fill=(80, 60, 48, 255), outline=(20, 14, 10, 255), width=3)
+    d.ellipse([11.9 * G, 9.8 * G, 13.1 * G, 11 * G], fill=(70, 74, 84, 255), outline=(20, 20, 28, 255), width=5)
+    d.ellipse([12.1 * G, 10 * G, 12.9 * G, 10.8 * G], fill=(230, 230, 220, 255))
+    d.line([12.5 * G, 10.4 * G, 12.5 * G, 10.1 * G], fill=(20, 20, 20, 255), width=4); d.line([12.5 * G, 10.4 * G, 12.75 * G, 10.4 * G], fill=(20, 20, 20, 255), width=4)
+    # entrance stairs at bottom middle
+    for k in range(4): d.rectangle([10 * G, H - 8 - k * 14, 13 * G, H - k * 14 - 0], fill=(96 + k * 10, 96 + k * 10, 106 + k * 10, 255), outline=(20, 20, 26, 255))
+    glow(img, pil + [(2.5 * G, 8.5 * G), (6.5 * G, 8.5 * G)], (190, 220, 255), 70, 90, 7)
+    # mist near the far end (spirits)
+    rng = random.Random(5); mist = Image.new("RGBA", (W, H), (0, 0, 0, 0)); md = ImageDraw.Draw(mist)
+    for _ in range(24):
+        x = rng.randint(12 * G, W); y = rng.randint(5 * G, H); r = rng.randint(50, 90); md.ellipse([x - r, y - r, x + r, y + r], fill=(200, 220, 255, 30))
+    img.alpha_composite(mist.filter(ImageFilter.GaussianBlur(24)))
+    if gm:
+        grid(img, W, H)
+        tag(img, 9.6 * G, 12.8 * G - 12, "PARTY ENTERS (stairs)", (80, 200, 120))
+        tag(img, 17.5 * G, 9.4 * G, "3 STRAY SPIRITS start here", (230, 70, 70))
+        tag(img, 0.3 * G, 5.2 * G, "WAITING ROOM (Scene 3)", (120, 160, 255))
+        tag(img, 9 * G, 0.5 * G, "Platform edge: 4 ft drop, 1d4, prone", (240, 150, 40))
+        tag(img, 10 * G, 6.0 * G - 38, "Benches, pillars: cover", (240, 150, 40))
+        title(img, "Scene 2 · Station Platform · 5 ft per square")
+    return img.convert("RGB")
+
+# =====================================================================  MAP 5  THE LAST TRAIN (30 x 14)
+def train(gm):
+    W, H = 30 * G, 14 * G
+    img = noise_base(W, H, (62, 58, 52), 8, 51)
+    d = ImageDraw.Draw(img, "RGBA")
+    # grass strip at the top
+    img.paste(noise_base(W, 3 * G, (26, 40, 28), 7, 52).convert("RGB"), (0, 0))
+    d = ImageDraw.Draw(img, "RGBA")
+    # empty track y 3..4 ; train track y 5..8
+    rails(img, 3, 0, W); rails(img, 7.0, 0, W); rails(img, 5.2, 0, W)
+    d.rectangle([0, 8.3 * G, W, 9 * G], fill=(40, 38, 36, 255)); d.rectangle([0, 8.85 * G, W, 9 * G + 8], fill=(220, 190, 40, 255))
+    stones(img, (0, 9 * G + 8, W, H), (120, 118, 124), 53, (34, 52), 10)
+    d = ImageDraw.Draw(img, "RGBA")
+    # train cars
+    cars = [(2, 9), (10, 17), (18, 25)]
+    for k, (x0, x1) in enumerate(cars):
+        X0, X1, Y0, Y1 = x0 * G, x1 * G, 5.3 * G, 8.3 * G
+        shadow(img, (X0, Y0, X1, Y1), 12, 140, 10)
+        d.rounded_rectangle([X0, Y0, X1, Y1], 14, fill=(28, 30, 38, 255), outline=(8, 8, 12, 255), width=6)
+        d.rounded_rectangle([X0 + 10, Y0 + 10, X1 - 10, Y1 - 10], 8, fill=(48, 52, 64, 255))
+        for vx in range(int(X0 + 70), int(X1 - 40), 110): d.ellipse([vx, Y0 + 70, vx + 34, Y0 + 104], fill=(30, 32, 40, 255), outline=(12, 12, 16, 255), width=3)
+        for rx in range(int(X0 + 40), int(X1 - 30), 24): d.line([rx, Y0 + 14, rx, Y1 - 14], fill=(60, 64, 78, 255), width=2)
+        # open doors on the platform side (warm light)
+        for dx in (X0 + 2.0 * G, X0 + 5.0 * G):
+            d.rectangle([dx, Y1 - 8, dx + 1.1 * G, Y1 + 4], fill=(255, 210, 120, 255))
+    # couplings
+    for (xa, xb) in [(9, 10), (17, 18)]:
+        d.rectangle([xa * G, 6.5 * G, xb * G, 6.9 * G], fill=(40, 40, 46, 255), outline=(8, 8, 12, 255), width=3)
+    # engine (right)
+    X0, X1, Y0, Y1 = 26 * G, 29.6 * G, 5.3 * G, 8.3 * G
+    shadow(img, (X0, Y0, X1, Y1), 12, 140, 10)
+    d.rounded_rectangle([X0, Y0, X1, Y1], 30, fill=(40, 28, 28, 255), outline=(8, 6, 6, 255), width=6)
+    d.ellipse([X0 + 60, Y0 + 40, X0 + 190, Y0 + 170], fill=(24, 20, 20, 255), outline=(8, 6, 6, 255), width=4)
+    d.rectangle([25 * G, 6.5 * G, 26 * G, 6.9 * G], fill=(40, 40, 46, 255), outline=(8, 8, 12, 255), width=3)
+    # lights: platform lamps, train windows glow, bell on engine
+    lamps = [(x * G, 9.9 * G) for x in (4, 12, 20, 27)]
+    glow(img, lamps, (190, 220, 255), 62, 110, 7)
+    glow(img, [((x0 + 2.55 * 1) * G, 8.5 * G) for (x0, _) in cars] + [((x0 + 5.55) * G, 8.5 * G) for (x0, _) in cars], (255, 200, 110), 40, 150, 4)
+    # platform clutter
+    for (bx, by) in [(6, 11.8), (14, 11.8), (22, 11.8)]:
+        shadow(img, (bx * G, by * G, bx * G + 2 * G, by * G + 40), 5, 100, 4)
+        d.rectangle([bx * G, by * G, bx * G + 2 * G, by * G + 40], fill=(110, 76, 48, 255), outline=(30, 20, 10, 255), width=3)
+    for px in (9, 17, 25):
+        x = int(px * G); shadow(img, (x, 10 * G, x + 52, 10 * G + 52), 8, 120, 6)
+        d.rectangle([x, 10 * G, x + 52, 10 * G + 52], fill=(92, 94, 104, 255), outline=(20, 20, 28, 255), width=4)
+    # signal lamps on the grass
+    glow(img, [(3 * G, 1.5 * G), (11 * G, 1.5 * G), (24 * G, 1.5 * G)], (255, 80, 60), 26, 120, 5)
+    rng = random.Random(8); mist = Image.new("RGBA", (W, H), (0, 0, 0, 0)); md = ImageDraw.Draw(mist)
+    for _ in range(28):
+        x = rng.randint(0, W); y = rng.randint(2 * G, 11 * G); r = rng.randint(50, 100); md.ellipse([x - r, y - r, x + r, y + r], fill=(200, 215, 235, 30))
+    img.alpha_composite(mist.filter(ImageFilter.GaussianBlur(26)))
+    if gm:
+        grid(img, W, H)
+        tag(img, 0.4 * G, 12.2 * G, "PARTY STARTS (platform, left)", (80, 200, 120))
+        tag(img, 17.2 * G, 3.9 * G, "FISHER starts on car 3 roof", (230, 70, 70))
+        tag(img, 26 * G - 20, 9.3 * G + 14, "Engine bell", (240, 150, 40))
+        tag(img, 2.2 * G, 3.9 * G, "2 Stray Spirits on the platform", (240, 150, 40))
+        tag(img, 1 * G, 0.5 * G, "Roofs are climbable (DC 10 Athletics). Doors face the platform", (120, 160, 255))
+        title(img, "Scene 4 · The Last Train · 5 ft per square")
+    return img.convert("RGB")
+
 if __name__ == "__main__":
-    for nm, fn in [("1_Market_Street", market), ("2_Shrine_Path", shrine), ("3_Sealed_Hall", hall)]:
+    for nm, fn in [("1_Market_Street", market), ("2_Shrine_Path", shrine), ("3_Sealed_Hall", hall), ("4_Station_Platform", platform), ("5_The_Last_Train", train)]:
         fn(False).save(f"{OUT}/maps/{nm}_players.png", optimize=True)
         fn(True).save(f"{OUT}/maps/{nm}_GM.png", optimize=True)
         print(nm)
