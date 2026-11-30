@@ -70,6 +70,9 @@ select,input[type=text],input[type=number],textarea{width:100%;background:#0f0f1
   <label>Character name</label><input type="text" id="name" placeholder="Rin Kurosawa">
   <label>Class</label><select id="cls"></select>
   <label>Level</label><select id="lvl"></select>
+  <label>Armor</label><select id="arm"><option value="auto">Class default (starting gear)</option><option value="0">Everyday clothes, 10 + DEX</option><option value="1">Reinforced uniform, 11 + DEX</option><option value="2">Battle uniform, 12 + DEX</option><option value="3">Thread mail, 14 + DEX (max 2), STR 13</option><option value="4">Captain's haori weave, 15 + DEX (max 2), STR 13</option></select>
+  <label><input type="checkbox" id="bkl"> Buckler (+1 AC, free hand)</label>
+  <label><input type="checkbox" id="brc"> Two-handed Brace weapon (odachi or glaive): AC + half STR modifier</label>
   <label>Subclass (from level 2)</label><div id="subpick" class="mini">Reach level 2 to pick a subclass.</div>
  </div>
  <div class="panel"><h2>2. Ancestry and background</h2>
@@ -130,7 +133,7 @@ function init(){
  $("lvl").innerHTML=Array.from({length:20},(_,i)=>`<option>${i+1}</option>`).join("");
  $("anc").innerHTML=Object.keys(ANC).map(a=>`<option>${a}</option>`).join("");
  $("bg").innerHTML=Object.keys(BG).map(a=>`<option>${a}</option>`).join("");
- ["name","cls","lvl","anc","bg","method"].forEach(id=>$(id).addEventListener("input",()=>{read();render();}));
+ ["name","cls","lvl","anc","bg","method","arm","bkl","brc"].forEach(id=>$(id).addEventListener("input",()=>{read();render();}));
  $("preset").onclick=preset;
  $("roll").onclick=()=>{S.method="roll";S.pool=rollPool();PRI[S.cls].forEach((a,i)=>S.asg[a]=i);$("method").value="roll";render();};
  $("copy").onclick=()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$("code").value=c;(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>$("msg").textContent="Code copied.",()=>{$("code").select();$("msg").textContent="Press Ctrl+C to copy the code."});};
@@ -143,7 +146,7 @@ function init(){
  try{if(location.hash.length>20){S=Object.assign(S,JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1))))))}}catch(e){}
  sync();render();
 }
-function sync(){$("name").value=S.name;$("cls").value=S.cls;$("lvl").value=S.lvl;$("anc").value=S.anc;$("bg").value=S.bg;$("method").value=S.method;}
+function sync(){$("name").value=S.name;$("cls").value=S.cls;$("lvl").value=S.lvl;$("arm").value=S.arm||"auto";$("bkl").checked=!!S.bkl;$("brc").checked=!!S.brc;$("anc").value=S.anc;$("bg").value=S.bg;$("method").value=S.method;}
 const PRI={sr:["WIS","DEX","CON","STR","CHA","INT"],qu:["INT","DEX","CON","WIS","CHA","STR"],hb:["CON","STR","DEX","WIS","CHA","INT"],fb:["CHA","DEX","CON","WIS","INT","STR"]};
 function preset(){const P=PRI[S.cls];
  if(S.method==="roll"){const srt=[...S.pool].map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]);P.forEach((a,i)=>S.asg[a]=srt[i][1]);}
@@ -153,7 +156,7 @@ function preset(){const P=PRI[S.cls];
  S.free=[P[0],P[1]];render();}
 function autoAssign(){const P=PRI[S.cls];if(S.method==="array")S.pool=[...ARRAY];P.forEach((a,i)=>{S.asg[a]=i;S.pb[a]=ARRAY[i];S.base[a]=ARRAY[i];});S.free=[P[0],P[1]];S.asi={STR:0,DEX:0,CON:0,INT:0,WIS:0,CHA:0};}
 function read(){
- const oc=S.cls,om=S.method;S.name=$("name").value;S.cls=$("cls").value;S.lvl=+$("lvl").value;S.anc=$("anc").value;const ob=S.bg;S.bg=$("bg").value;if(ob!==S.bg)S.bgp=[];S.method=$("method").value;
+ const oc=S.cls,om=S.method;S.name=$("name").value;S.cls=$("cls").value;S.lvl=+$("lvl").value;S.arm=$("arm").value;S.bkl=$("bkl").checked;S.brc=$("brc").checked;S.anc=$("anc").value;const ob=S.bg;S.bg=$("bg").value;if(ob!==S.bg)S.bgp=[];S.method=$("method").value;
  if(oc!==S.cls){S.sub=0;S.sk=[];if(S.method==="roll")S.pool=rollPool();autoAssign();}
  if(om!==S.method){if(S.method==="roll"){S.pool=rollPool();}if(S.method==="array")S.pool=[...ARRAY];PRI[S.cls].forEach((a,i)=>S.asg[a]=i);}
 }
@@ -222,6 +225,9 @@ function sheet(C){
  const hp=C.hd+conM+(L-1)*(Math.floor(C.hd/2)+1+conM);
  let rp=2*L+Math.max(1,spM)+(ANC[S.anc].rp||0);(C.rpBonus||[]).forEach(([l,b])=>{if(L>=l)rp+=b});
  let ac=10+dexM,acn="unarmored";if(S.cls==="sr"){ac=11+dexM;acn="shihakusho 11 + DEX";}if(S.cls==="hb"){ac=10+dexM+Math.floor(conM/2);acn="Unarmored Defense 10 + DEX + half CON";}
+const AR=[["Everyday clothes 10 + DEX",10,99],["Reinforced uniform 11 + DEX",11,99],["Battle uniform 12 + DEX",12,99],["Thread mail 14 + DEX (max 2)",14,2],["Captain's haori weave 15 + DEX (max 2)",15,2]];
+ if(S.arm&&S.arm!=="auto"){const a=AR[+S.arm];ac=a[1]+Math.min(dexM,a[2]);acn=a[0];if(+S.arm>=3&&T.STR<13)acn+=" (STR under 13: speed -10 ft)"}
+ if(S.brc){const b=Math.max(0,Math.floor(mod(T.STR)/2));ac+=b;acn+=" + Brace "+b}else if(S.bkl){ac+=1;acn+=" + buckler 1"}
  const dc=8+P+spM, atk=P+spM;
  const skp=new Set([...S.bgp,...S.sk,...(L>=2?C.subs[S.sub].train:[])]);
  const feats=C.feats.filter(f=>f[0]<=L);
