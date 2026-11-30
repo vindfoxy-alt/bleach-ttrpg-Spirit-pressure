@@ -52,6 +52,8 @@ select{background:#0f0f14;color:var(--text);border:1px solid var(--line);border-
   <label>Your subclass</label><select id="sub"></select>
   <div class="mini" id="partynote">Your hero fights beside three plain Soul Reaper fighters.</div>
   <label>Enemy personality</label><select id="pers"><option value="mixed">Mixed (random)</option><option value="brute">Brute</option><option value="focus">Focus</option><option value="assassin">Assassin</option><option value="hunter">Hunter</option><option value="bully">Bully</option></select>
+  <label>Difficulty mode</label><select id="mode"><option value="tuned">Compare (tuned so the average subclass wins about 55%)</option><option value="medium">Medium (four plain fighters win about 85%)</option><option value="hard">Hard (about 60%)</option><option value="deadly">Deadly (about 30%)</option></select>
+  <div class="mini" id="modenote">Tuned mode is for comparing subclasses. Pick Medium, Hard or Deadly to see how your hero fares against a fixed enemy strength.</div>
   <label>Difficulty: <span id="dlab">Normal</span></label><input type="range" id="diff" min="60" max="160" value="100" step="10">
   <div class="row"><button class="btn" id="run">Run 1000 fights</button><button class="btn alt" id="cmp">Compare all 16 subclasses</button><button class="btn alt" id="one">Watch one fight</button></div>
  </div>
@@ -187,7 +189,9 @@ function tunedK(L,p){
   const target=simulate(SIMDATA.base[L],L,k0,600,3,"mixed").win; let lo=0.3,hi=4;
   for(let i=0;i<11;i++){const k=(lo+hi)/2; if(simulate(SIMDATA.base[L],L,k,300,9,p).win>target) lo=k; else hi=k}
   return kc[key]=(lo+hi)/2}
-const kf=()=>tunedK($("lvl").value,$("pers").value)*($("diff").value/100);
+const FIXED={3:{medium:1.61,hard:1.92,deadly:2.23},8:{medium:1.47,hard:1.64,deadly:1.97},13:{medium:.97,hard:1.15,deadly:1.33},18:{medium:.95,hard:1.1,deadly:1.27}};
+const kf=()=>{const m=$("mode").value; if(m!=="tuned") return FIXED[$("lvl").value][m]; return tunedK($("lvl").value,$("pers").value)*($("diff").value/100)};
+$("mode").onchange=()=>{const f=$("mode").value!=="tuned"; $("diff").disabled=f; $("modenote").textContent=f?"Fixed enemy strength: the win rate now tells you how this subclass copes with a Medium, Hard or Deadly fight, not how it compares with the others.":"Tuned mode is for comparing subclasses. Pick Medium, Hard or Deadly to see how your hero fares against a fixed enemy strength."};
 $("diff").oninput=()=>{const v=+$("diff").value;$("dlab").textContent=v<90?"Easier":v>110?"Harder":"Normal"};
 function pct(x){return Math.round(x*100)+"%"}
 $("run").onclick=()=>{

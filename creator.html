@@ -230,6 +230,16 @@ const AR=[["Everyday clothes 10 + DEX",10,99],["Reinforced uniform 11 + DEX",11,
  if(S.brc){const b=Math.max(0,Math.floor(mod(T.STR)/2));ac+=b;acn+=" + Brace "+b}else if(S.bkl){ac+=1;acn+=" + buckler 1"}
  const dc=8+P+spM, atk=P+spM;
  const skp=new Set([...S.bgp,...S.sk,...(L>=2?C.subs[S.sub].train:[])]);
+ let lvlup="";
+ if(L<20){const nx=L+1,pn=prof(nx),cf=C.feats.filter(f=>f[0]===nx),sfn=(nx>=2&&S.lvl>=2)?C.subs[S.sub].feats.filter(f=>f[0]===nx):[],hpg=Math.floor(C.hd/2)+1+conM;
+  const li=[`Hit points: +${hpg} (average, with your Constitution modifier)`,`Reiatsu Points: +2 (maximum ${rp+2})`];
+  if(pn!==P)li.push(`Proficiency bonus rises to +${pn}`);
+  if(C.asi.includes(nx))li.push("Ability Score Improvement: +2 to one score or +1 to two (use the boxes above)");
+  if(nx===2)li.push("Choose your subclass (above)");
+  cf.forEach(f=>li.push(`New class feature: <b>${f[1]}</b>`));
+  sfn.forEach(f=>li.push(`New ${C.subs[S.sub].name} feature: <b>${f[1]}</b>`));
+  if(S.cls==="sr"&&DATA.sr.kd){const o=DATA.sr.kd[L-1],n2=DATA.sr.kd[nx-1];if(o&&n2&&(o[0]!==n2[0]||o[1]!==n2[1]))li.push(`Kid&#333;: you know ${n2[0]} (was ${o[0]}), up to tier ${n2[1]} (was ${o[1]})`)}
+  lvlup=`<div class="panel noprint"><h2>Level up to ${nx}</h2><ul class="mini" style="margin:6px 0 10px 18px">${li.map(x=>`<li>${x}</li>`).join("")}</ul><button class="btn" id="lvlbtn">Level up to ${nx}</button></div>`}
  const feats=C.feats.filter(f=>f[0]<=L);
  const sub=(L>=2)?C.subs[S.sub]:null;const sf=sub?sub.feats.filter(f=>f[0]<=L):[];
  const all=[...feats.map(f=>[f[0],f[1],f[2],0,f[3]]),...sf.map(f=>[f[0],f[1],f[2],1,f[3]])].sort((a,b)=>a[0]-b[0]||a[3]-b[3]);
@@ -262,8 +272,10 @@ const AR=[["Everyday clothes 10 + DEX",10,99],["Reinforced uniform 11 + DEX",11,
   ${all.map(f=>`<div class="feat"><h4><small>${f[3]?"SUBCLASS ":"CLASS "}&middot; LV ${f[0]}</small>${f[4]?`<a href="${PH}#page=${f[4]}" target="_blank" rel="noopener" class="fl">${f[1]}</a>`:f[1]}</h4><p>${linkCh(f[2])}</p></div>`).join("")}
   ${L<2?`<div class="note">Subclass features start at level 2.</div>`:""}
  </div>
+ ${lvlup}
  ${kdsheet}
  <div class="note noprint">Imprints, gear and relics are chosen at the table with your GM: see ${pl("ch9","Chapter 9")} and ${pl("ch10","Chapter 10")} in the <a href="${PH}" target="_blank" rel="noopener" style="color:var(--c);font-weight:700">Player's Handbook</a>. Fan-made game inspired by <i>Bleach</i>; not affiliated with the creator or publishers.</div>`;
+ const lb=$("lvlbtn");if(lb)lb.onclick=()=>{S.lvl=Math.min(20,S.lvl+1);sync();render();window.scrollTo({top:0,behavior:"smooth"})};
 }
 init();
 </script>
