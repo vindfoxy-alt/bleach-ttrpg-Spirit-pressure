@@ -55,7 +55,11 @@ select,input[type=text],input[type=number],textarea{width:100%;background:#0f0f1
 .sk div.p{border-color:var(--c)}
 .sk div.p b{color:var(--c)}
 .note{background:#1c1c24;border-radius:8px;padding:9px 12px;color:var(--mute);font-size:14px;margin-top:10px}
-@media print{
+#sticky{position:sticky;top:0;z-index:20;background:#0b0b0fee;border-bottom:2px solid var(--c);padding:6px 14px;font-size:13px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+#sticky b{color:var(--c)}#sticky span{color:#9a9aa8}
+details.lv>summary{cursor:pointer;font-weight:700;list-style:none;padding:2px 0}details.lv>summary:before{content:"\25B8 ";color:var(--c)}details.lv[open]>summary:before{content:"\25BE "}
+@media (max-width:700px){.btn,.chip,.subcard,select,input{min-height:44px}.chip{padding:10px 12px}#sticky{font-size:12px;gap:10px}}
+@media print{#sticky{display:none!important}
  body{background:#fff;color:#111}header,.left,.btn,.noprint{display:none!important}
  .wrap{display:block;padding:0}.panel{background:#fff;border:1px solid #888;border-top:4px solid #555;break-inside:avoid}.panel:before{display:none}
  .stat,.ab,.sk div{background:#fff;border-color:#999}.stat b,.feat h4 small{color:#222}.feat{background:none}.feat p,.mini{color:#333}
@@ -64,6 +68,7 @@ select,input[type=text],input[type=number],textarea{width:100%;background:#0f0f1
 </head>
 <body>
 <header><b>SPIRIT PRESSURE &middot; CHARACTER CREATOR</b><a href="index.html">Home</a><a href="Spirit_Pressure_Players_Handbook.pdf">Player's Handbook</a><a href="Spirit_Pressure_GM_Guide.pdf">GM Guide</a></header>
+<div id="sticky" class="noprint"></div>
 <div class="wrap">
 <div class="left">
  <div class="panel"><h2>1. Who are you?</h2>
@@ -97,7 +102,7 @@ select,input[type=text],input[type=number],textarea{width:100%;background:#0f0f1
   <div class="chips" id="kdpick"></div>
  </div>
  <div class="panel"><h2>Save and share</h2>
-  <div class="row"><button class="btn" id="copy">Copy character code</button><button class="btn" id="link">Copy share link</button><button class="btn alt" id="print">Print sheet</button></div>
+  <div class="row"><button class="btn" id="copy">Copy character code</button><button class="btn" id="link">Copy share link</button><button class="btn alt" id="copytxt">Copy as text</button><button class="btn alt" id="print">Print sheet</button></div>
   <div class="row" style="margin-top:8px"><button class="btn alt" id="lsave">Save in this browser</button><button class="btn alt" id="lload">Load saved</button></div>
   <label>Character code (paste to load)</label><textarea id="code" rows="3"></textarea>
   <button class="btn alt" id="load" style="margin-top:8px">Load code</button>
@@ -230,6 +235,7 @@ const AR=[["Everyday clothes 10 + DEX",10,99],["Reinforced uniform 11 + DEX",11,
  if(S.brc){const b=Math.max(0,Math.floor(mod(T.STR)/2));ac+=b;acn+=" + Brace "+b}else if(S.bkl){ac+=1;acn+=" + buckler 1"}
  const dc=8+P+spM, atk=P+spM;
  const skp=new Set([...S.bgp,...S.sk,...(L>=2?C.subs[S.sub].train:[])]);
+ const st=$("sticky");if(st)st.innerHTML=`<b>${S.name||"Unnamed"}</b><span>Level ${L} ${C.name}${(L>=2&&C.subs[S.sub])?" &middot; "+C.subs[S.sub].name:""}</span><span>HP <b>${Math.max(hp,1)}</b></span><span>RP <b>${rp}</b></span><span>AC <b>${ac}</b></span>`;
  let lvlup="";
  if(L<20){const nx=L+1,pn=prof(nx),cf=C.feats.filter(f=>f[0]===nx),sfn=(nx>=2&&S.lvl>=2)?C.subs[S.sub].feats.filter(f=>f[0]===nx):[],hpg=Math.floor(C.hd/2)+1+conM;
   const li=[`Hit points: +${hpg} (average, with your Constitution modifier)`,`Reiatsu Points: +2 (maximum ${rp+2})`];
@@ -239,7 +245,7 @@ const AR=[["Everyday clothes 10 + DEX",10,99],["Reinforced uniform 11 + DEX",11,
   cf.forEach(f=>li.push(`New class feature: <b>${f[1]}</b>`));
   sfn.forEach(f=>li.push(`New ${C.subs[S.sub].name} feature: <b>${f[1]}</b>`));
   if(S.cls==="sr"&&DATA.sr.kd){const o=DATA.sr.kd[L-1],n2=DATA.sr.kd[nx-1];if(o&&n2&&(o[0]!==n2[0]||o[1]!==n2[1]))li.push(`Kid&#333;: you know ${n2[0]} (was ${o[0]}), up to tier ${n2[1]} (was ${o[1]})`)}
-  lvlup=`<div class="panel noprint"><h2>Level up to ${nx}</h2><ul class="mini" style="margin:6px 0 10px 18px">${li.map(x=>`<li>${x}</li>`).join("")}</ul><button class="btn" id="lvlbtn">Level up to ${nx}</button></div>`}
+  lvlup=`<div class="panel noprint"><details class="lv"><summary>Level up to ${nx}: see what you get</summary><ul class="mini" style="margin:8px 0 10px 18px">${li.map(x=>`<li>${x}</li>`).join("")}</ul><button class="btn" id="lvlbtn">Level up to ${nx}</button></details></div>`}
  const feats=C.feats.filter(f=>f[0]<=L);
  const sub=(L>=2)?C.subs[S.sub]:null;const sf=sub?sub.feats.filter(f=>f[0]<=L):[];
  const all=[...feats.map(f=>[f[0],f[1],f[2],0,f[3]]),...sf.map(f=>[f[0],f[1],f[2],1,f[3]])].sort((a,b)=>a[0]-b[0]||a[3]-b[3]);
@@ -275,6 +281,7 @@ const AR=[["Everyday clothes 10 + DEX",10,99],["Reinforced uniform 11 + DEX",11,
  ${lvlup}
  ${kdsheet}
  <div class="note noprint">Imprints, gear and relics are chosen at the table with your GM: see ${pl("ch9","Chapter 9")} and ${pl("ch10","Chapter 10")} in the <a href="${PH}" target="_blank" rel="noopener" style="color:var(--c);font-weight:700">Player's Handbook</a>. Fan-made game inspired by <i>Bleach</i>; not affiliated with the creator or publishers.</div>`;
+ const ct=$("copytxt");if(ct)ct.onclick=()=>{const t=`${S.name||"Unnamed"} - Level ${L} ${C.name}${(L>=2&&C.subs[S.sub])?" ("+C.subs[S.sub].name+")":""}\nHP ${Math.max(hp,1)} | RP ${rp} | AC ${ac} (${acn}) | Prof +${P} | DC ${dc}\n${ABS.map(a=>a+" "+T[a]+" ("+sgn(mod(T[a]))+")").join(", ")}`;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$("msg").textContent="Character copied as text.",()=>{$("code").value=t;$("msg").textContent="Copy the text from the box."})};
  const lb=$("lvlbtn");if(lb)lb.onclick=()=>{S.lvl=Math.min(20,S.lvl+1);sync();render();window.scrollTo({top:0,behavior:"smooth"})};
 }
 init();
