@@ -153,7 +153,7 @@ def sub(cls, name, L):
     elif name == "Yammy":
         h.ac += 1
         A.append(dict(kind="buff", cost=0, tmp=L))
-        if S: A.append(dict(kind="react", cost=2, selfred=6.5 + 3))
+        if S: A.append(dict(kind="react", cost=2, selfred=6.5))
         if U: A.append(dict(kind="buff", cost=6, ac=3, resist=0.35, thorns=7, once=True))
     elif name == "Ulquiorra":
         for a in A:
