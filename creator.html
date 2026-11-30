@@ -130,6 +130,7 @@ const pl=(k,txt)=>PG[k]?`<a href="${PH}#page=${PG[k]}" target="_blank" rel="noop
 const linkCh=s=>s.replace(/Chapter (\d+)/g,(m,n)=>pl("ch"+n,m));
 const ARRAY=[15,14,13,12,10,8];
 const $=id=>document.getElementById(id);
+const slug=n=>n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const mod=s=>Math.floor((s-10)/2), sgn=n=>(n>=0?"+":"")+n, prof=l=>2+Math.floor((l-1)/4);
 const ORD=n=>n+(["th","st","nd","rd"][(n%100>10&&n%100<14)?0:(n%10<4?n%10:0)]);
 
@@ -220,7 +221,7 @@ function render(){
  $("skpick").querySelectorAll(".chip").forEach(e=>e.onclick=()=>{const s=e.dataset.s;if(bgs.includes(s))return;const isClass=allowed.includes(s);if(!isClass&&!extra)return;if(S.sk.includes(s))S.sk=S.sk.filter(x=>x!==s);else{S.sk.push(s);const cl=S.sk.filter(x=>allowed.includes(x)),ot=S.sk.filter(x=>!allowed.includes(x));while(cl.length>n+(ot.length?0:extra)){S.sk.splice(S.sk.indexOf(cl.shift()),1);cl.length=cl.length;}while(ot.length>extra){S.sk.splice(S.sk.indexOf(ot.shift()),1);}}render();});
  {const ks=kdState(); $("kdpanel").style.display=ks.sr?"":"none";
   if(ks.sr){
-   $("kdinfo").innerHTML=`Soul Reapers know ${ks.known} Kidō at level ${S.lvl}, up to tier ${ks.maxT}${S.lvl>=17&&S.sub===3?" (tier 6 Forbidden Kidō unlocked)":""}. Chosen: ${S.kd.length}/${ks.known}. Locked: ${S.kl.length}. You may swap one Kidō each level up: swaps available ${S.sw||0}. &#9760; marks Forbidden Kidō: they carry a Toll and need a teacher or GM scene (see ${pl("ch10","Chapter 10")}).`;
+   $("kdinfo").innerHTML=`Soul Reapers know ${ks.known} Kidō at level ${S.lvl}, up to tier ${ks.maxT}${S.lvl>=17&&S.sub===3?" (tier 6 Forbidden Kidō unlocked)":""}. Chosen: ${S.kd.length}/${ks.known}. Locked: ${S.kl.length}. You may swap one Kidō each level up: swaps available ${S.sw||0}. &#9760; marks Forbidden Kidō: they carry a Toll and need a teacher or GM scene (see ${pl("ch10","Chapter 10")} or the <a href="kido.html" target="_blank" style="color:var(--c);font-weight:700">Kidō reference page</a>).`;
    $("kdpick").innerHTML=DATA._kido.filter(k=>ks.ok(k)).map(k=>`<span class="chip ${S.kd.includes(k.n)?"on":""}"${""} data-k="${k.n}" title="${k.s}, tier ${k.t}. ${k.d.replace(/"/g,"'")}">${S.kl&&S.kl.includes(k.n)?"&#128274; ":""}${k.f?"&#9760; ":""}${k.n} <small>T${k.t}</small></span>`).join("");
    $("kdpick").querySelectorAll(".chip").forEach(e=>e.onclick=()=>{const n=e.dataset.k;
     if(S.kd.includes(n)){
@@ -259,7 +260,7 @@ const AR=[["Everyday clothes 10 + DEX",10,99],["Reinforced uniform 11 + DEX",11,
  const feats=C.feats.filter(f=>f[0]<=L);
  const sub=(L>=2)?C.subs[S.sub]:null;const sf=sub?sub.feats.filter(f=>f[0]<=L):[];
  const all=[...feats.map(f=>[f[0],f[1],f[2],0,f[3]]),...sf.map(f=>[f[0],f[1],f[2],1,f[3]])].sort((a,b)=>a[0]-b[0]||a[3]-b[3]);
- const kdsheet=(S.cls==="sr"&&S.kd&&S.kd.length)?`<div class="panel"><h2>Kidō</h2><div class="mini">Kidō DC ${8+P+spM} &middot; attack ${sgn(P+spM)} &middot; spoken in three voices: full chant (+1 RP), spoken, cut chant (tier 1 to 3, bonus action). Cast two different schools in a turn to weave.</div>${S.kd.map(n=>DATA._kido.find(x=>x.n===n)).map(k=>`<div class="feat"><h4><small>${k.f?"FORBIDDEN ":""}${k.s.toUpperCase()} &middot; TIER ${k.t} &middot; ${RPT[k.t]} RP</small>${k.p?`<a href="${PH}#page=${k.p}" target="_blank" rel="noopener" class="fl">${k.n}</a>`:k.n}</h4><div class="mini">${k.m}</div><p>${k.d}</p></div>`).join("")}</div>`:"";
+ const kdsheet=(S.cls==="sr"&&S.kd&&S.kd.length)?`<div class="panel"><h2>Kidō</h2><div class="mini">Kidō DC ${8+P+spM} &middot; attack ${sgn(P+spM)} &middot; spoken in three voices: full chant (+1 RP), spoken, cut chant (tier 1 to 3, bonus action). Cast two different schools in a turn to weave.</div>${S.kd.map(n=>DATA._kido.find(x=>x.n===n)).map(k=>`<div class="feat"><h4><small>${k.f?"FORBIDDEN ":""}${k.s.toUpperCase()} &middot; TIER ${k.t} &middot; ${RPT[k.t]} RP</small><a href="kido.html#${slug(k.n)}" target="_blank" rel="noopener" class="fl">${k.n}</a>${k.p?` <a href="${PH}#page=${k.p}" target="_blank" rel="noopener" style="font-size:11px;color:#9a9aa8">(PDF p.${k.p})</a>`:""}</h4><div class="mini">${k.m}</div><p>${k.d}</p></div>`).join("")}</div>`:"";
  $("sheet").innerHTML=`
  <div class="panel"><h2 style="font-size:32px">${S.name||"Unnamed fighter"}</h2>
   <div class="mini">Level ${L} ${C.name}${sub?` &middot; ${sub.name} (${sub.kind})`:""} &middot; ${S.anc} &middot; ${S.bg}</div>
