@@ -59,6 +59,7 @@ select,input[type=text],input[type=number],textarea{width:100%;background:#0f0f1
 #sticky b{color:var(--c)}#sticky span{color:#9a9aa8}
 details.lv>summary{cursor:pointer;font-weight:700;list-style:none;padding:2px 0}details.lv>summary:before{content:"\25B8 ";color:var(--c)}details.lv[open]>summary:before{content:"\25BE "}
 @media (max-width:700px){.btn,.chip,.subcard,select,input{min-height:44px}.chip{padding:10px 12px}#sticky{font-size:12px;gap:10px}}
+.stat[data-k]{cursor:pointer}.stat[data-k]:hover,.stat.on{outline:2px solid var(--c)}
 @media print{#sticky{display:none!important}
  body{background:#fff;color:#111}header,.left,.btn,.noprint{display:none!important}
  .wrap{display:block;padding:0}.panel{background:#fff;border:1px solid #888;border-top:4px solid #555;break-inside:avoid}.panel:before{display:none}
@@ -254,15 +255,16 @@ const AR=[["Everyday clothes 10 + DEX",10,99],["Reinforced uniform 11 + DEX",11,
  <div class="panel"><h2 style="font-size:32px">${S.name||"Unnamed fighter"}</h2>
   <div class="mini">Level ${L} ${C.name}${sub?` &middot; ${sub.name} (${sub.kind})`:""} &middot; ${S.anc} &middot; ${S.bg}</div>
   <div class="stats">
-   <div class="stat"><span>Hit points</span><b>${Math.max(hp,1)}</b></div>
-   <div class="stat"><span>Reiatsu points</span><b>${rp}</b></div>
-   <div class="stat"><span>Armor class</span><b>${ac}</b><div class="mini">${acn}</div></div>
-   <div class="stat"><span>Initiative</span><b>${sgn(dexM)}</b></div>
-   <div class="stat"><span>Proficiency</span><b>${sgn(P)}</b></div>
-   <div class="stat"><span>Hit die</span><b>${L}d${C.hd}</b></div>
-   <div class="stat"><span>Technique DC</span><b>${dc}</b></div>
-   <div class="stat"><span>Technique attack</span><b>${sgn(atk)}</b></div>
+   <div class="stat" data-k="hp"><span>Hit points</span><b>${Math.max(hp,1)}</b></div>
+   <div class="stat" data-k="rp"><span>Reiatsu points</span><b>${rp}</b></div>
+   <div class="stat" data-k="ac"><span>Armor class</span><b>${ac}</b><div class="mini">${acn}</div></div>
+   <div class="stat" data-k="init"><span>Initiative</span><b>${sgn(dexM)}</b></div>
+   <div class="stat" data-k="prof"><span>Proficiency</span><b>${sgn(P)}</b></div>
+   <div class="stat" data-k="hd"><span>Hit die</span><b>${L}d${C.hd}</b></div>
+   <div class="stat" data-k="dc"><span>Technique DC</span><b>${dc}</b></div>
+   <div class="stat" data-k="atk"><span>Technique attack</span><b>${sgn(atk)}</b></div>
   </div>
+  <div id="statinfo" class="noprint" style="border-left:3px solid var(--c);background:#ffffff0a;padding:8px 12px;margin:10px 0;font-size:13px;border-radius:0 8px 8px 0">Tap any box above to see how that number works.</div>
   <div class="mini">AC assumes your class starting gear; armor and relics change it. Spirit Gate: your ${C.spirit} is ${T[C.spirit]}${T[C.spirit]>=14?" (14 reached: tier 4+ and ultimate forms unlocked)":" (14 needed for tier 4+ techniques and ultimate forms)"}.</div>
  </div>
  <div class="panel"><h2>Abilities and saves</h2>
@@ -281,6 +283,16 @@ const AR=[["Everyday clothes 10 + DEX",10,99],["Reinforced uniform 11 + DEX",11,
  ${lvlup}
  ${kdsheet}
  <div class="note noprint">Imprints, gear and relics are chosen at the table with your GM: see ${pl("ch9","Chapter 9")} and ${pl("ch10","Chapter 10")} in the <a href="${PH}" target="_blank" rel="noopener" style="color:var(--c);font-weight:700">Player's Handbook</a>. Fan-made game inspired by <i>Bleach</i>; not affiliated with the creator or publishers.</div>`;
+ const EX={
+  hp:`<b>Hit points (${Math.max(hp,1)})</b> are how much damage you can take before you fall. Level 1: hit die (${C.hd}) + Constitution modifier (${sgn(conM)}). Each level after that adds half a die + 1 + Constitution modifier (${Math.floor(C.hd/2)+1+conM}). At 0 HP you make death saves (three successes stabilise you, three failures kill you).`,
+  rp:`<b>Reiatsu points (${rp})</b> pay for techniques, Kid&#333; and ultimate forms. Maximum = 2 x level (${2*L}) + your ${C.spirit} modifier (${sgn(spM)}, at least +1)${ANC[S.anc].rp?` + ${ANC[S.anc].rp} from your ancestry`:""}. They are separate from HP. A short rest restores half your maximum; a long rest restores all of it.`,
+  ac:`<b>Armor class (${ac})</b> is the number an attack has to meet to hit you. ${acn}. Armor sets the base; a buckler adds 1; a Brace weapon held in two hands adds half your Strength modifier. Pick armor in step 1.`,
+  init:`<b>Initiative (${sgn(dexM)})</b> is your Dexterity modifier. At the start of a fight everyone rolls d20 + initiative; the highest goes first.`,
+  prof:`<b>Proficiency (${sgn(P)})</b> is added to attacks, saves and skills you are trained in. It rises with level: +2 at levels 1-4, +3 at 5-8, +4 at 9-12, +5 at 13-16, +6 at 17-20.`,
+  hd:`<b>Hit die (${L}d${C.hd})</b> is your level and die size. Spend them on a short rest to heal: roll a die and add your Constitution modifier (${sgn(conM)}).`,
+  dc:`<b>Technique DC (${dc})</b> is what enemies must meet or beat on a saving throw against your techniques. 8 + proficiency (${P}) + ${C.spirit} modifier (${sgn(spM)}).`,
+  atk:`<b>Technique attack (${sgn(atk)})</b> is what you add to the d20 when a technique needs an attack roll. Proficiency (${P}) + ${C.spirit} modifier (${sgn(spM)}).`};
+ document.querySelectorAll(".stat[data-k]").forEach(el=>{el.onclick=()=>{document.querySelectorAll(".stat.on").forEach(x=>x.classList.remove("on"));el.classList.add("on");S._k=el.dataset.k;$("statinfo").innerHTML=EX[S._k]};if(S._k===el.dataset.k){el.classList.add("on");$("statinfo").innerHTML=EX[S._k]}});
  const ct=$("copytxt");if(ct)ct.onclick=()=>{const t=`${S.name||"Unnamed"} - Level ${L} ${C.name}${(L>=2&&C.subs[S.sub])?" ("+C.subs[S.sub].name+")":""}\nHP ${Math.max(hp,1)} | RP ${rp} | AC ${ac} (${acn}) | Prof +${P} | DC ${dc}\n${ABS.map(a=>a+" "+T[a]+" ("+sgn(mod(T[a]))+")").join(", ")}`;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$("msg").textContent="Character copied as text.",()=>{$("code").value=t;$("msg").textContent="Copy the text from the box."})};
  const lb=$("lvlbtn");if(lb)lb.onclick=()=>{S.lvl=Math.min(20,S.lvl+1);sync();render();window.scrollTo({top:0,behavior:"smooth"})};
 }
