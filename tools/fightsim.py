@@ -94,6 +94,7 @@ def sub(cls, name, L):
         A.append(dict(kind="buff", cost=2, xd=0, name="shikai"))
     if cls == "qu":
         A.append(dict(kind="buff", cost=0, name="conc"))
+        if L >= 7: A.append(dict(kind="buff", cost=3, resist=0.2, name="blut_vene"))   # resistance to physical damage, 1 minute
     if cls == "fb":
         A.append(dict(kind="act", cost=2, ctrl=0.25, name="cling"))
     # ---- subclasses ----
