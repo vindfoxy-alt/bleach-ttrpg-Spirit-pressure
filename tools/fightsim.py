@@ -88,7 +88,7 @@ def sub(cls, name, L):
     A = []
     surge = getattr(h, "surge", 0)
     if cls == "hb":
-        A.append(dict(kind="buff", cost=2, dr=L // 2 + CON[L] // 2, xd=surge, heal_r=PROF[L], nofocus=1))
+        A.append(dict(kind="buff", cost=2, dr=(2 * L) // 5 + CON[L] // 2, xd=surge, heal_r=PROF[L], nofocus=1))
         A.append(dict(kind="act", cost=4, aoe=h.cero, name="cero", targets=2))
     if cls == "sr":
         A.append(dict(kind="buff", cost=2, xd=0, name="shikai"))
@@ -118,6 +118,7 @@ def sub(cls, name, L):
     elif name == "Urahara":
         A.append(dict(kind="buff", cost=0, ctrl_hit=0.4))
         if S: A.append(dict(kind="act", cost=2, heal=(10.5 if L<11 else 21 if L<17 else 28) + 4, name="kaido"))
+        if U: A.append(dict(kind="buff", cost=0, aura=10.5 if L < 17 else 14))   # Bankai domain: enemies starting a turn in it take 3d6 (4d6 from 17th)
         if U: A.append(dict(kind="buff", cost=6, slow=0.5, heal_all=3.5, once=True))
         if X: A.append(dict(kind="act", cost=4, aoe={17: 28, 18: 30}.get(L, 30), targets=2, name="k6"))
     elif name == "Uryū Ishida":
@@ -154,7 +155,7 @@ def sub(cls, name, L):
         h.ac += 1
         A.append(dict(kind="buff", cost=0, tmp=L))
         if S: A.append(dict(kind="react", cost=2, selfred=6.5))
-        if U: A.append(dict(kind="buff", cost=6, ac=3, resist=0.35, thorns=7, once=True))
+        if U: A.append(dict(kind="buff", cost=6, ac=2, resist=0.25, thorns=7, once=True))
     elif name == "Ulquiorra":
         for a in A:
             if a.get("name") == "cero": a["cost"] = 3; a["aoe"] = a["aoe"] + 7 * 0.5
