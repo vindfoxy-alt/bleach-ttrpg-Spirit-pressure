@@ -13,3 +13,5 @@ v0.2, working title.
 Independent fan project inspired by *Bleach* by Tite Kubo. Not affiliated with or endorsed by the creator, Shueisha, VIZ Media, TV Tokyo, Studio Pierrot or Wizards of the Coast.
 
 - **Character Creator:** [creator.html](https://vindfoxy-alt.github.io/bleach-ttrpg-Spirit-pressure/creator.html)
+
+- **Playtest classes** (optional, unofficial): `playtest.html` and `Spirit_Pressure_Playtest_Classes.pdf` (Kidō Corps and Hakuda). Sources in `tools/content_pt.py`.
